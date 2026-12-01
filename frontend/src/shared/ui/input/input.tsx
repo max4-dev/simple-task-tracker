@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
+import type { InputProps } from "./input.props";
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "cn"
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, type, ...props }: InputProps) {
   return (
     <InputPrimitive
       type={type}

@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Vista previa de la tarjeta",
+  "createTask": "Crear tarea",
+  "addTask": "Añadir tarea",
+  "taskTitle": "Título de la tarea",
+  "task": "Tarea",
+  "backToTasks": "Volver a las tareas",
+  "taskCard": "Tarjeta de tarea",
+  "taskPreviewDescription": "Aquí aparecerán la descripción, el estado y las asignaciones de la tarea.",
+  "linkCopied": "Enlace copiado",
+  "copyLinkError": "No se pudo copiar el enlace",
+  "openAsFullPage": "Abrir como página",
+  "copyLink": "Copiar enlace"
+}

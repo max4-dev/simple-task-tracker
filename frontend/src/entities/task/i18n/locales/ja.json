@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "カードのプレビュー",
+  "createTask": "タスクを作成",
+  "addTask": "タスクを追加",
+  "taskTitle": "タスク名",
+  "task": "タスク",
+  "backToTasks": "タスクに戻る",
+  "taskCard": "タスクカード",
+  "taskPreviewDescription": "タスクの説明、ステータス、担当者がここに表示されます。",
+  "linkCopied": "リンクをコピーしました",
+  "copyLinkError": "リンクをコピーできませんでした",
+  "openAsFullPage": "ページとして開く",
+  "copyLink": "リンクをコピー"
+}

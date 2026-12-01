@@ -4,11 +4,9 @@ export type SessionUser = {
   name: string;
 };
 
-export type Session = {
-  user: SessionUser;
-  authenticated: boolean;
-  code?: "SESSION_UNAVAILABLE";
-};
+export type Session =
+  | { user: SessionUser; authenticated: true }
+  | { user: SessionUser; authenticated: false; code: "SESSION_UNAVAILABLE" };
 
 export type LoginPayload = {
   email: string;

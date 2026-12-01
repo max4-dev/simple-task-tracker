@@ -1,0 +1,11 @@
+{
+  "settings": "Ustawienia",
+  "appearance": "Wygląd",
+  "systemDefault": "Jak w systemie",
+  "light": "Jasny",
+  "dark": "Ciemny",
+  "interfaceTheme": "Motyw interfejsu",
+  "yourChoiceIsSavedInThisBrowser": "Wybór jest zapisywany w tej przeglądarce.",
+  "interfaceLanguage": "Język interfejsu",
+  "browserDefault": "Język przeglądarki"
+}

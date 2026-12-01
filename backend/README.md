@@ -76,15 +76,23 @@ volume. Изменение паролей в `.env` не меняет роли �
 
 ## Локальная разработка
 
+Команды ниже выполняются из каталога `backend`. В новом терминале активируйте
+версию из `.nvmrc` командой `nvm use`. На другой основной версии Node.js npm
+сообщит `EBADDEVENGINES` до запуска Prisma и Nest CLI.
+
 ```sh
 nvm install
 nvm use
 npm ci
 npm run env:init  # только если .env ещё нет
-docker compose -f compose.yaml -f compose.dev.yaml up -d postgres redis
+docker compose -f compose.yaml -f compose.dev.yaml up -d --wait postgres redis
 npm run db:deploy
 npm run start:dev
 ```
+
+При переходе с Docker API на локальный Nest освободите порт API командой
+`docker compose stop api`. Если watch-процесс уже завершился с ошибкой,
+перезапустите `npm run start:dev` после готовности PostgreSQL и Redis.
 
 Dev override публикует PostgreSQL только на `127.0.0.1:5432`. `DATABASE_URL` из `.env`
 использует app-роль, `MIGRATION_DATABASE_URL` — migrator-роль. При смене
@@ -208,12 +216,23 @@ Node.js закреплён в `.nvmrc` и Docker image digest на 26.13.1.
 
 ## Автоматические проверки
 
-`.github/workflows/backend.yml` запускает проверки из чистого checkout: npm ci,
-Prisma, lint/typecheck, unit/HTTP, tooling, агентские ссылки, Docker-сборку обоих
-образов и test:domain. Последний использует собственные временные PostgreSQL/Redis
-и проверяет runtime/migration images. Пользовательские данные не используются.
+`.github/workflows/backend.yml` устанавливает зависимости обоих приложений и
+запускает frontend-тесты API, Prisma, lint/typecheck backend, unit/HTTP, tooling,
+агентские ссылки, Docker-сборку обоих образов и test:domain. Последний использует
+собственные временные PostgreSQL/Redis и проверяет runtime/migration images.
+Пользовательские данные не используются.
+
+Сценарии авторизации в `scripts/check-auth-scenarios.mjs` проверяют регистрацию,
+валидацию, Argon2, cookie, Origin/CORS, поддельные и просроченные JWT, ротацию и
+повторное использование refresh-токенов, logout, смену пароля и rate limit.
+Восстановление нескольких параллельных запросов проверяется настоящим frontend
+AuthInterceptor против NestJS и Redis. Поэтому для test:domain нужны зависимости
+не только backend, но и соседнего frontend; браузер эта команда не запускает.
 
 ```sh
+# Команды из backend; зависимости обоих приложений должны быть установлены:
+npm ci
+npm --prefix ../frontend ci
 npm run test:tooling
 python3 scripts/check-agent-setup.py
 # Нужны локальные образы postgres/redis из compose.yaml:

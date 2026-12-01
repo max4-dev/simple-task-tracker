@@ -1,0 +1,32 @@
+.form {
+  width: 100%;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.field input {
+  height: 2.875rem;
+  border-radius: 0.75rem;
+}
+.hint {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.error {
+  color: var(--destructive);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}

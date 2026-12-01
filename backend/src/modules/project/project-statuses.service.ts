@@ -67,13 +67,14 @@ export class ProjectStatusesService {
     return this.access.mutate(organizationId, projectId, userId, async (tx) => {
       const existing = await tx.taskStatus.findUnique({
         where: { projectId_id: { projectId, id: statusId } },
-        select: { id: true },
+        select: { id: true, name: true },
       });
       if (!existing) throw new NotFoundException('Статус не найден');
       return tx.taskStatus.update({
         where: { projectId_id: { projectId, id: statusId } },
         data: {
           name: dto.name,
+          defaultNameKey: dto.name !== undefined && dto.name !== existing.name ? null : undefined,
           category: dto.category,
           color: dto.color,
         },

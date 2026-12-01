@@ -1,0 +1,54 @@
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  text-align: start;
+}
+.account:hover {
+  background: var(--sidebar-accent);
+}
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+}
+.accountText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+.accountText strong,
+.accountText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountText span {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+.account:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (width <= 700px) {
+  .accountText,
+  .account > svg {
+    display: none;
+  }
+  .account {
+    justify-content: center;
+    padding: 0.25rem;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "预览任务卡片",
+  "createTask": "创建任务",
+  "addTask": "添加任务",
+  "taskTitle": "任务标题",
+  "task": "任务",
+  "backToTasks": "返回任务",
+  "taskCard": "任务卡片",
+  "taskPreviewDescription": "任务描述、状态和分配信息将显示在这里。",
+  "linkCopied": "已复制链接",
+  "copyLinkError": "无法复制链接",
+  "openAsFullPage": "在整页中打开",
+  "copyLink": "复制链接"
+}

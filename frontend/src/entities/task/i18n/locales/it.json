@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Anteprima scheda",
+  "createTask": "Crea attività",
+  "addTask": "Aggiungi attività",
+  "taskTitle": "Titolo dell’attività",
+  "task": "Attività",
+  "backToTasks": "Torna alle attività",
+  "taskCard": "Scheda attività",
+  "taskPreviewDescription": "Qui appariranno descrizione, stato e assegnazioni dell’attività.",
+  "linkCopied": "Link copiato",
+  "copyLinkError": "Impossibile copiare il link",
+  "openAsFullPage": "Apri come pagina",
+  "copyLink": "Copia link"
+}

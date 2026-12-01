@@ -1,0 +1,18 @@
+.panel {
+  height: var(--collapsible-panel-height);
+  overflow: clip;
+  opacity: 1;
+  transition: height 180ms ease-out, opacity 160ms ease-out;
+}
+
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

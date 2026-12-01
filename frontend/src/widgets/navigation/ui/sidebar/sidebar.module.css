@@ -1,0 +1,47 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 100dvh;
+  padding: 1.5rem 0.875rem 1rem;
+  border-inline-end: 1px solid var(--sidebar-border);
+  background: var(--sidebar);
+}
+.desktopNav {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.mobileNav {
+  display: none;
+}
+@media (width <= 700px) {
+  .sidebar {
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0.5rem 0.75rem;
+  }
+  .desktopNav {
+    display: none;
+  }
+  .mobileNav {
+    display: block;
+    flex: 1;
+  }
+}
+.mobileDrawer[data-slot="dialog-content"] {
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  align-content: start;
+  width: min(19rem, 90vw);
+  max-width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  border-radius: 0;
+  border-start-end-radius: 1rem;
+  border-end-end-radius: 1rem;
+  translate: none;
+}

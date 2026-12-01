@@ -1,0 +1,11 @@
+{
+  "settings": "Настройки",
+  "appearance": "Оформление",
+  "systemDefault": "Как в системе",
+  "light": "Светлая",
+  "dark": "Тёмная",
+  "interfaceTheme": "Тема интерфейса",
+  "yourChoiceIsSavedInThisBrowser": "Выбор сохраняется в этом браузере.",
+  "interfaceLanguage": "Язык интерфейса",
+  "browserDefault": "Как в браузере"
+}

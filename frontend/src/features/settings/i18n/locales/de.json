@@ -1,0 +1,11 @@
+{
+  "settings": "Einstellungen",
+  "appearance": "Darstellung",
+  "systemDefault": "Systemeinstellung",
+  "light": "Hell",
+  "dark": "Dunkel",
+  "interfaceTheme": "Oberflächendesign",
+  "yourChoiceIsSavedInThisBrowser": "Deine Auswahl wird in diesem Browser gespeichert.",
+  "interfaceLanguage": "Sprache der Oberfläche",
+  "browserDefault": "Browsersprache"
+}

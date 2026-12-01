@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Pratinjau kartu",
+  "createTask": "Buat tugas",
+  "addTask": "Tambah tugas",
+  "taskTitle": "Judul tugas",
+  "task": "Tugas",
+  "backToTasks": "Kembali ke tugas",
+  "taskCard": "Kartu tugas",
+  "taskPreviewDescription": "Deskripsi, status, dan penugasan akan muncul di sini.",
+  "linkCopied": "Tautan disalin",
+  "copyLinkError": "Gagal menyalin tautan",
+  "openAsFullPage": "Buka sebagai halaman penuh",
+  "copyLink": "Salin tautan"
+}

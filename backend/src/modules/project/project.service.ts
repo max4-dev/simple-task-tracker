@@ -43,6 +43,7 @@ export class ProjectService {
       await tx.taskStatus.createMany({
         data: INITIAL_STATUSES.map((status) => ({
           ...status,
+          defaultNameKey: status.category,
           projectId: project.id,
         })),
       });
@@ -168,7 +169,7 @@ export class ProjectService {
           select: { password: true },
         });
         if (!(await verify(user.password, dto.password)))
-          throw new BadRequestException('Неверный пароль');
+          throw new BadRequestException({ code: 'INVALID_PASSWORD', message: 'Неверный пароль' });
         await tx.project.delete({ where: { id: projectId } });
       },
       true,

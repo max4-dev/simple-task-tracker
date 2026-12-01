@@ -1,0 +1,17 @@
+.fields {
+  display: grid;
+  gap: 1.25rem;
+  min-inline-size: 0;
+}
+
+.fields label:has(> input, > textarea) {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  font-weight: 500;
+}
+
+.fields :is(input, textarea, [data-slot="select-trigger"]) {
+  border-radius: 0.75rem;
+  font-weight: 400;
+}

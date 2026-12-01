@@ -4,6 +4,7 @@ import {
   type OnApplicationShutdown,
   type OnModuleInit,
 } from '@nestjs/common';
+import { StartupConnectionError } from '../startup-error.js';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../generated/prisma/client.js';
@@ -45,9 +46,7 @@ export class PrismaService
       await this.$queryRaw`SELECT 1`;
     } catch {
       await this.$disconnect();
-      throw new Error(
-        'Database connection failed; check connectivity and credentials',
-      );
+      throw new StartupConnectionError('PostgreSQL');
     }
     this.logger.log('Database connected');
   }

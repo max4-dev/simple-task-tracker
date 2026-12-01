@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { AuthInterceptor } from "../src/shared/api/auth-transport.ts";
+import { AuthInterceptor } from "../src/shared/api/transport/auth.interceptor.ts";
 import { anonymousApiClient, authenticatedApiClient } from "../src/shared/api/index.ts";
-import { BrowserSession } from "../src/shared/api/session.ts";
+import { BrowserSession } from "../src/shared/api/session/browser-session.ts";
 
 const TEST_API_ORIGIN = "https://api.example.test";
 const REFRESH_TOKEN_PATH = "/auth/refresh-token";
@@ -209,4 +209,49 @@ test("tabs share session changes in memory and only identity changes clear subsc
   unsubscribe();
   await deliver(() => first.changeIdentity());
   assert.equal(changes, 1);
+});
+
+test("failed login preserves the active identity, and password change clears it once", async () => {
+  const { api, session } = setup(async request =>
+    new Response(null, { status: new URL(request.url).pathname === "/auth/login" ? 400 : 200 }),
+  );
+  let changes = 0;
+  const unsubscribe = session.subscribe(() => { changes++; });
+  await assert.rejects(api.post("auth/login"), error => error.response.status === 400);
+  assert.equal(changes, 0);
+  await api.put("users/password", { json: { password: "old", newPassword: "new" } });
+  assert.equal(changes, 1);
+  unsubscribe();
+});
+
+test("successful private data arriving after an account switch is discarded", async () => {
+  const started = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const { api } = setup(async request => {
+    if (new URL(request.url).pathname === "/auth/login") return new Response(null, { status: 204 });
+    started.resolve();
+    await release.promise;
+    return Response.json({ privateData: "previous account" });
+  });
+  const discarded = assert.rejects(api.get("users/profile").json(), { name: "AbortError" });
+  await started.promise;
+  await api.post("auth/login");
+  release.resolve();
+  await discarded;
+});
+
+test("network failure during refresh preserves identity and releases the lock for a later attempt", async () => {
+  let refreshes = 0;
+  const { api, session } = setup(async request => {
+    if (new URL(request.url).pathname === "/auth/refresh-token") {
+      refreshes++;
+      if (refreshes === 1) throw new TypeError("Network unavailable");
+      return new Response(null, { status: 204 });
+    }
+    return new Response(null, { status: session.current.rotation ? 200 : 401 });
+  });
+  await assert.rejects(api.get("auth/me"));
+  assert.equal(session.current.identity, 0);
+  assert.equal((await api.get("auth/me")).status, 200);
+  assert.equal(refreshes, 2);
 });

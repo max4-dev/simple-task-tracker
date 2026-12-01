@@ -1,0 +1,28 @@
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+  min-height: 100dvh;
+}
+
+.introduction {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.note {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+@media (width <= 700px) {
+  .centered {
+    align-items: flex-start;
+    padding: 3rem 1.25rem;
+  }
+}

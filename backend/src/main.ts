@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { describeStartupFailure } from './common/startup-error.js';
 import { configureHttp } from './common/http/configure-http.js';
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -13,8 +14,7 @@ async function bootstrap() {
   const config = app.get(ConfigService<ConfigSchema, true>);
   await app.listen(config.get('PORT', { infer: true }), '0.0.0.0');
 }
-bootstrap().catch(() => {
-  // Detailed driver errors may contain credentials; do not log them here.
-  Logger.error('Application startup failed', 'Bootstrap');
+bootstrap().catch((error: unknown) => {
+  Logger.error(describeStartupFailure(error), 'Bootstrap');
   process.exit(1);
 });

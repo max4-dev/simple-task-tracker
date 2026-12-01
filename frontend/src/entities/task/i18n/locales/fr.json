@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Aperçu de la fiche",
+  "createTask": "Créer une tâche",
+  "addTask": "Ajouter une tâche",
+  "taskTitle": "Titre de la tâche",
+  "task": "Tâche",
+  "backToTasks": "Retour aux tâches",
+  "taskCard": "Fiche de tâche",
+  "taskPreviewDescription": "La description, le statut et les affectations de la tâche apparaîtront ici.",
+  "linkCopied": "Lien copié",
+  "copyLinkError": "Impossible de copier le lien",
+  "openAsFullPage": "Ouvrir en pleine page",
+  "copyLink": "Copier le lien"
+}

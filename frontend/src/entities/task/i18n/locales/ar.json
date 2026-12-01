@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "معاينة البطاقة",
+  "createTask": "إنشاء مهمة",
+  "addTask": "إضافة مهمة",
+  "taskTitle": "عنوان المهمة",
+  "task": "مهمة",
+  "backToTasks": "العودة إلى المهام",
+  "taskCard": "بطاقة المهمة",
+  "taskPreviewDescription": "سيظهر هنا وصف المهمة وحالتها والأعضاء المكلّفون بها.",
+  "linkCopied": "تم نسخ الرابط",
+  "copyLinkError": "تعذّر نسخ الرابط",
+  "openAsFullPage": "فتح في صفحة كاملة",
+  "copyLink": "نسخ الرابط"
+}

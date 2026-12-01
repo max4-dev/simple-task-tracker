@@ -1,0 +1,11 @@
+{
+  "settings": "設定",
+  "appearance": "外観",
+  "systemDefault": "システム設定に従う",
+  "light": "ライト",
+  "dark": "ダーク",
+  "interfaceTheme": "テーマ",
+  "yourChoiceIsSavedInThisBrowser": "設定はこのブラウザーに保存されます。",
+  "interfaceLanguage": "表示言語",
+  "browserDefault": "ブラウザーの言語"
+}

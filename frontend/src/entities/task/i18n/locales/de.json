@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Kartenvorschau",
+  "createTask": "Aufgabe erstellen",
+  "addTask": "Aufgabe hinzufügen",
+  "taskTitle": "Aufgabentitel",
+  "task": "Aufgabe",
+  "backToTasks": "Zurück zu den Aufgaben",
+  "taskCard": "Aufgabenkarte",
+  "taskPreviewDescription": "Hier erscheinen Beschreibung, Status und Zuweisungen der Aufgabe.",
+  "linkCopied": "Link kopiert",
+  "copyLinkError": "Link konnte nicht kopiert werden",
+  "openAsFullPage": "Als Seite öffnen",
+  "copyLink": "Link kopieren"
+}

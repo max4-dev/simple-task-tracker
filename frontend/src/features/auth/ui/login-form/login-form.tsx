@@ -1,23 +1,31 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HTTPError } from "ky";
 import { cn } from "cn";
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ROUTES } from "@/shared/config";
-import { Button, Input, Label, toast } from "@/shared/ui";
+import { getWorkspaceReturnPath } from "@/shared/config";
+import { Button, toast } from "@/shared/ui";
 import { authQuery } from "../../api";
 import { loginSchema, type LoginValues } from "../../model";
-import styles from "./login-form.module.css";
+import { AuthField } from "../auth-field/auth-field";
+import styles from "../auth-form.module.css";
 import type { LoginFormProps } from "./login-form.props";
 
 export function LoginForm({ className, ...props }: LoginFormProps) {
+  const t = useTranslations();
   const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
-  const { register, handleSubmit, setError, clearErrors, formState: { errors, isSubmitting } } = useForm<LoginValues>({
+  const {
+    register,
+    handleSubmit,
+    setError,
+    clearErrors,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
@@ -26,49 +34,78 @@ export function LoginForm({ className, ...props }: LoginFormProps) {
     clearErrors("root");
     try {
       await authQuery.login(values);
-      toast.add({ title: "Вы вошли в аккаунт", type: "success" });
-      router.replace(ROUTES.HOME);
+      toast.add({ title: t("auth.youAreSignedIn"), type: "success" });
+      router.replace(
+        getWorkspaceReturnPath(
+          new URLSearchParams(window.location.search).get("next"),
+        ),
+      );
       router.refresh();
     } catch (error) {
-      let message = "Не удалось войти. Проверьте подключение и попробуйте ещё раз.";
+      let message =
+        t("auth.loginNetworkError");
       if (error instanceof HTTPError) {
-        if ([400, 401].includes(error.response.status)) message = "Неверная почта или пароль.";
-        else if (error.response.status === 429) message = "Слишком много попыток. Попробуйте войти чуть позже.";
-        else message = "Сервис временно недоступен. Попробуйте ещё раз позже.";
+        if ([400, 401].includes(error.response.status))
+          message = t("auth.incorrectEmailOrPassword");
+        else if (error.response.status === 429)
+          message = t("auth.loginRateLimited");
+        else message = t("auth.serviceUnavailable");
       }
       setError("root", { message });
-      toast.add({ title: "Не удалось войти", description: message, type: "error" });
+      toast.add({
+        title: t("auth.couldNotSignIn"),
+        description: message,
+        type: "error",
+      });
     }
   }
 
   return (
-    <form {...props} className={cn(styles.form, className)} onSubmit={handleSubmit(submit)} noValidate aria-busy={isSubmitting}>
+    <form
+      {...props}
+      className={cn(styles.form, className)}
+      onSubmit={handleSubmit(submit)}
+      noValidate
+      aria-busy={isSubmitting}
+    >
       <fieldset className={styles.fields} disabled={isSubmitting}>
-        <div className={styles.field}>
-          <Label htmlFor="login-email">Почта</Label>
-          <Input id="login-email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
-            placeholder="you@company.com" className={styles.input} aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? "login-email-error" : undefined} {...register("email")} />
-          {errors.email && <p id="login-email-error" className={styles.error} role="alert">{errors.email.message}</p>}
-        </div>
-        <div className={styles.field}>
-          <Label htmlFor="login-password">Пароль</Label>
-          <div className={styles.password}>
-            <Input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password"
-              placeholder="Введите пароль" className={styles.input} aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "login-password-error" : undefined} {...register("password")} />
-            <button type="button" className={styles.reveal} onClick={() => setShowPassword(value => !value)}
-              aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"} aria-pressed={showPassword}>
-              {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
-            </button>
-          </div>
-          {errors.password && <p id="login-password-error" className={styles.error} role="alert">{errors.password.message}</p>}
-        </div>
-        {errors.root && <p className={styles.notice} role="alert">{errors.root.message}</p>}
+        <AuthField
+          id="login-email"
+          label={t("user.email")}
+          type="email"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="you@company.com"
+          error={errors.email?.message && t(errors.email.message)}
+          {...register("email")}
+        />
+        <AuthField
+          id="login-password"
+          label={t("auth.password")}
+          type="password"
+          autoComplete="current-password"
+          placeholder={t("auth.enterYourPassword")}
+          error={errors.password?.message && t(errors.password.message)}
+          {...register("password")}
+        />
         <Button type="submit" className={styles.submit} disabled={isSubmitting}>
-          {isSubmitting ? <><LoaderCircle className={styles.spinner} aria-hidden />Входим…</> : <>Войти<ArrowRight size={18} aria-hidden /></>}
+          {isSubmitting ? (
+            <>
+              <LoaderCircle className={styles.spinner} aria-hidden />
+              {t("auth.signingIn")}
+            </>
+          ) : (
+            <>
+              {t("auth.signIn")}
+              <ArrowRight className="rtl:-scale-x-100" size={18} aria-hidden />
+            </>
+          )}
         </Button>
       </fieldset>
+      <p className={styles.notice} role="alert">
+        {errors.root?.message}
+      </p>
     </form>
   );
 }

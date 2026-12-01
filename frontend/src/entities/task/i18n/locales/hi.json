@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "कार्ड का पूर्वावलोकन",
+  "createTask": "कार्य बनाएँ",
+  "addTask": "कार्य जोड़ें",
+  "taskTitle": "कार्य का शीर्षक",
+  "task": "कार्य",
+  "backToTasks": "कार्यों पर वापस जाएँ",
+  "taskCard": "कार्य कार्ड",
+  "taskPreviewDescription": "यहाँ कार्य का विवरण, स्थिति और ज़िम्मेदार लोग दिखाई देंगे।",
+  "linkCopied": "लिंक कॉपी हो गया",
+  "copyLinkError": "लिंक कॉपी नहीं हो सका",
+  "openAsFullPage": "पूरे पृष्ठ में खोलें",
+  "copyLink": "लिंक कॉपी करें"
+}

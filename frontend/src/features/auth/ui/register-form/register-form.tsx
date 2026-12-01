@@ -1,22 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HTTPError } from "ky";
 import { cn } from "cn";
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ROUTES } from "@/shared/config";
-import { Button, Input, Label, toast } from "@/shared/ui";
+import { Button, toast } from "@/shared/ui";
 import { authQuery } from "../../api";
 import { registerSchema, type RegisterValues } from "../../model";
-import styles from "./register-form.module.css";
+import { AuthField } from "../auth-field/auth-field";
+import styles from "../auth-form.module.css";
 import type { RegisterFormProps } from "./register-form.props";
 
 export function RegisterForm({ className, ...props }: RegisterFormProps) {
+  const t = useTranslations();
   const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
   const { register: field, handleSubmit, setError, clearErrors, formState: { errors, isSubmitting } } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: { name: "", email: "", password: "" },
@@ -25,57 +27,68 @@ export function RegisterForm({ className, ...props }: RegisterFormProps) {
   async function submit(values: RegisterValues) {
     clearErrors("root");
     try {
-      await authQuery.register(values);
-      toast.add({ title: "Аккаунт создан", type: "success" });
+      const session = await authQuery.register(values);
+      if (!session.authenticated) {
+        toast.add({
+          title: t("auth.accountCreated"),
+          description: t("auth.sessionFailed"),
+          type: "info",
+        });
+        router.replace(ROUTES.LOGIN);
+        return;
+      }
+      toast.add({ title: t("auth.accountCreated"), type: "success" });
       router.replace(ROUTES.HOME);
       router.refresh();
     } catch (error) {
-      let message = "Не удалось создать аккаунт. Проверьте подключение и попробуйте ещё раз.";
+      let message = t("auth.registerNetworkError");
       if (error instanceof HTTPError) {
-        if (error.response.status === 409) message = "Эта почта уже используется.";
-        else if (error.response.status === 429) message = "Слишком много попыток. Попробуйте чуть позже.";
-        else message = "Сервис временно недоступен. Попробуйте ещё раз позже.";
+        if (error.response.status === 409) message = t("auth.thisEmailIsAlreadyInUse");
+        else if (error.response.status === 429) message = t("auth.registerRateLimited");
+        else message = t("auth.serviceUnavailable");
       }
       setError("root", { message });
-      toast.add({ title: "Не удалось создать аккаунт", description: message, type: "error" });
+      toast.add({ title: t("auth.couldNotCreateAnAccount"), description: message, type: "error" });
     }
   }
 
   return (
     <form {...props} className={cn(styles.form, className)} onSubmit={handleSubmit(submit)} noValidate aria-busy={isSubmitting}>
       <fieldset className={styles.fields} disabled={isSubmitting}>
-        <div className={styles.field}>
-          <Label htmlFor="register-name">Имя</Label>
-          <Input id="register-name" type="text" autoComplete="name"
-            placeholder="Как к вам обращаться" className={styles.input} aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? "register-name-error" : undefined} {...field("name")} />
-          {errors.name && <p id="register-name-error" className={styles.error} role="alert">{errors.name.message}</p>}
-        </div>
-        <div className={styles.field}>
-          <Label htmlFor="register-email">Почта</Label>
-          <Input id="register-email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false}
-            placeholder="you@company.com" className={styles.input} aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? "register-email-error" : undefined} {...field("email")} />
-          {errors.email && <p id="register-email-error" className={styles.error} role="alert">{errors.email.message}</p>}
-        </div>
-        <div className={styles.field}>
-          <Label htmlFor="register-password">Пароль</Label>
-          <div className={styles.password}>
-            <Input id="register-password" type={showPassword ? "text" : "password"} autoComplete="new-password"
-              placeholder="Минимум 12 символов" className={styles.input} aria-invalid={!!errors.password}
-              aria-describedby={errors.password ? "register-password-error" : undefined} {...field("password")} />
-            <button type="button" className={styles.reveal} onClick={() => setShowPassword(value => !value)}
-              aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"} aria-pressed={showPassword}>
-              {showPassword ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
-            </button>
-          </div>
-          {errors.password && <p id="register-password-error" className={styles.error} role="alert">{errors.password.message}</p>}
-        </div>
-        {errors.root && <p className={styles.notice} role="alert">{errors.root.message}</p>}
+        <AuthField
+          id="register-name"
+          label={t("user.name")}
+          type="text"
+          autoComplete="name"
+          placeholder={t("auth.yourName")}
+          error={errors.name?.message && t(errors.name.message)}
+          {...field("name")}
+        />
+        <AuthField
+          id="register-email"
+          label={t("user.email")}
+          type="email"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="you@company.com"
+          error={errors.email?.message && t(errors.email.message)}
+          {...field("email")}
+        />
+        <AuthField
+          id="register-password"
+          label={t("auth.password")}
+          type="password"
+          autoComplete="new-password"
+          placeholder={t("auth.atLeast12Characters")}
+          error={errors.password?.message && t(errors.password.message)}
+          {...field("password")}
+        />
         <Button type="submit" className={styles.submit} disabled={isSubmitting}>
-          {isSubmitting ? <><LoaderCircle className={styles.spinner} aria-hidden />Создаём…</> : <>Создать аккаунт<ArrowRight size={18} aria-hidden /></>}
+          {isSubmitting ? <><LoaderCircle className={styles.spinner} aria-hidden />{t("auth.creating")}</> : <>{t("auth.createAccount")}<ArrowRight className="rtl:-scale-x-100" size={18} aria-hidden /></>}
         </Button>
       </fieldset>
+      <p className={styles.notice} role="alert">{errors.root?.message}</p>
     </form>
   );
 }

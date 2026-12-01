@@ -65,6 +65,9 @@ export class DeleteProjectStatusDto {
   replacementStatusId?: string;
 }
 export class ProjectStatusDto {
+  @ApiProperty({ enum: TaskStatusCategory, nullable: true })
+  defaultNameKey: TaskStatusCategory | null;
+
   @ApiProperty({ format: 'uuid' }) id: string;
   @ApiProperty({ format: 'uuid' }) projectId: string;
   @ApiProperty() name: string;

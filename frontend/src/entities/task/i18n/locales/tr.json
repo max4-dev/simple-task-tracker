@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Kart önizlemesi",
+  "createTask": "Görev oluştur",
+  "addTask": "Görev ekle",
+  "taskTitle": "Görev başlığı",
+  "task": "Görev",
+  "backToTasks": "Görevlere dön",
+  "taskCard": "Görev kartı",
+  "taskPreviewDescription": "Görevin açıklaması, durumu ve atamaları burada görünecek.",
+  "linkCopied": "Bağlantı kopyalandı",
+  "copyLinkError": "Bağlantı kopyalanamadı",
+  "openAsFullPage": "Tam sayfa aç",
+  "copyLink": "Bağlantıyı kopyala"
+}

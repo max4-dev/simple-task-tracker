@@ -1,0 +1,32 @@
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.6rem;
+  text-align: start;
+  font-weight: 600;
+}
+.switcher:hover {
+  background: var(--sidebar-accent);
+}
+.switcher span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.switcher svg {
+  flex-shrink: 0;
+}
+.switcher:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (width <= 700px) {
+  .switcher {
+    width: calc(100% - 2rem);
+  }
+}

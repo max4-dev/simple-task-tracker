@@ -1,0 +1,11 @@
+{
+  "settings": "Ayarlar",
+  "appearance": "Görünüm",
+  "systemDefault": "Sistem ayarı",
+  "light": "Açık",
+  "dark": "Koyu",
+  "interfaceTheme": "Arayüz teması",
+  "yourChoiceIsSavedInThisBrowser": "Seçiminiz bu tarayıcıda kaydedilir.",
+  "interfaceLanguage": "Arayüz dili",
+  "browserDefault": "Tarayıcı dili"
+}

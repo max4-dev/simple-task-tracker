@@ -1,7 +1,19 @@
+import createNextIntlPlugin from "next-intl/plugin";
+import { LOCALES } from "./src/shared/i18n";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async headers() {
+    return [
+      {
+        source: `/:locale(${LOCALES.join("|")})/:path*`,
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Vary", value: "Cookie, Accept-Language" },
+        ],
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,4 +26,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin("./src/app/i18n/request.ts")(nextConfig);

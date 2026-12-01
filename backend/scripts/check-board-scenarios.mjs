@@ -43,6 +43,15 @@ export async function checkBoardScenarios({
   const initial = await board();
   const [a, b, c] = initial.columns;
   assert.equal(initial.totalColumns, 5);
+  assert.ok(initial.columns.every((status) => status.defaultNameKey === status.category));
+  await send(member, 'patch', path + '/statuses/' + b.id)
+    .send({ name: b.name, color: b.color })
+    .expect(200)
+    .expect(({ body }) => assert.equal(body.defaultNameKey, b.category));
+  await send(member, 'patch', path + '/statuses/' + b.id)
+    .send({ name: 'Team queue' })
+    .expect(200)
+    .expect(({ body }) => assert.equal(body.defaultNameKey, null));
   assert.ok(
     initial.columns.every(
       (s) => s.cards.items.length === 0 && s.cards.total === 0,
@@ -321,6 +330,7 @@ export async function checkBoardScenarios({
       .send({ name: 'Temporary' })
       .expect(201)
   ).body;
+  assert.equal(temporary.defaultNameKey, null);
   const disappearing = await create('Status race', temporary.id);
   const firstInTarget = (await column(c.id)).items[0].id;
   const statusRace = await Promise.all([

@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Xem trước thẻ công việc",
+  "createTask": "Tạo công việc",
+  "addTask": "Thêm công việc",
+  "taskTitle": "Tên công việc",
+  "task": "Công việc",
+  "backToTasks": "Quay lại công việc",
+  "taskCard": "Thẻ công việc",
+  "taskPreviewDescription": "Mô tả, trạng thái và phân công công việc sẽ xuất hiện ở đây.",
+  "linkCopied": "Đã sao chép liên kết",
+  "copyLinkError": "Không thể sao chép liên kết",
+  "openAsFullPage": "Mở toàn trang",
+  "copyLink": "Sao chép liên kết"
+}

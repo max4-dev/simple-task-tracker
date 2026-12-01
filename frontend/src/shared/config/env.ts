@@ -1,10 +1,6 @@
-const LOCAL_API_URL = "http://localhost:3001";
+import type { EnvConfig } from "./types/env.types.ts";
 
-export type EnvConfig = {
-  readonly IS_PRODUCTION: boolean;
-  readonly API_URL: string;
-  readonly SERVER_API_URL: string;
-};
+const LOCAL_API_URL = "http://localhost:3001";
 
 function validateApiUrl(value: string | undefined) {
   if (!value) throw new Error("Set API_SERVER_ORIGIN or NEXT_PUBLIC_API_ORIGIN for the API");

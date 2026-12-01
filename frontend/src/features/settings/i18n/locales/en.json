@@ -1,0 +1,11 @@
+{
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "systemDefault": "System default",
+  "light": "Light",
+  "dark": "Dark",
+  "interfaceTheme": "Interface theme",
+  "yourChoiceIsSavedInThisBrowser": "Your choice is saved in this browser.",
+  "interfaceLanguage": "Interface language",
+  "browserDefault": "Browser default"
+}

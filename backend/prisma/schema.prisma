@@ -279,6 +279,7 @@ model TaskStatus {
   name      String
   color     String             @default("#64748b")
   category  TaskStatusCategory @default(TODO)
+  defaultNameKey TaskStatusCategory?
   position  Int                @default(0)
   project   Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
   tasks     Task[]

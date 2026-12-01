@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Podgląd karty",
+  "createTask": "Utwórz zadanie",
+  "addTask": "Dodaj zadanie",
+  "taskTitle": "Tytuł zadania",
+  "task": "Zadanie",
+  "backToTasks": "Wróć do zadań",
+  "taskCard": "Karta zadania",
+  "taskPreviewDescription": "Tutaj pojawią się opis zadania, jego status i przypisane osoby.",
+  "linkCopied": "Skopiowano link",
+  "copyLinkError": "Nie udało się skopiować linku",
+  "openAsFullPage": "Otwórz jako stronę",
+  "copyLink": "Kopiuj link"
+}

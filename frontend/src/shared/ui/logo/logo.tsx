@@ -1,8 +1,5 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { LogoProps } from "./logo.props";
 
-type LogoProps = ComponentPropsWithoutRef<"svg"> & { size?: number | string };
-
-// Layers2 geometry from Lucide, licensed under ISC.
 export function Logo({ size = 24, ...props }: LogoProps) {
   return (
     <svg

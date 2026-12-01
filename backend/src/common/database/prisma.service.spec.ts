@@ -23,7 +23,7 @@ describe('PrismaService lifecycle', () => {
       .mockResolvedValue(undefined);
 
     await expect(prisma.onModuleInit()).rejects.toThrow(
-      'Database connection failed; check connectivity and credentials',
+      'PostgreSQL connection failed',
     );
     expect(disconnect).toHaveBeenCalledTimes(1);
   });

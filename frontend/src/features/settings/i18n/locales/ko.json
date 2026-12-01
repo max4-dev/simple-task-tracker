@@ -1,0 +1,11 @@
+{
+  "settings": "설정",
+  "appearance": "화면",
+  "systemDefault": "시스템 설정 따름",
+  "light": "라이트",
+  "dark": "다크",
+  "interfaceTheme": "화면 테마",
+  "yourChoiceIsSavedInThisBrowser": "선택한 언어는 이 브라우저에 저장됩니다.",
+  "interfaceLanguage": "표시 언어",
+  "browserDefault": "브라우저 언어"
+}

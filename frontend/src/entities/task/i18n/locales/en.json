@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Preview task card",
+  "createTask": "Create task",
+  "addTask": "Add task",
+  "taskTitle": "Task title",
+  "task": "Task",
+  "backToTasks": "Back to tasks",
+  "taskCard": "Task card",
+  "taskPreviewDescription": "The task description, status and assignments will appear here.",
+  "linkCopied": "Link copied",
+  "copyLinkError": "Could not copy link",
+  "openAsFullPage": "Open as full page",
+  "copyLink": "Copy link"
+}

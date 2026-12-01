@@ -1,0 +1,14 @@
+{
+  "previewTaskCard": "Prévia do cartão",
+  "createTask": "Criar tarefa",
+  "addTask": "Adicionar tarefa",
+  "taskTitle": "Título da tarefa",
+  "task": "Tarefa",
+  "backToTasks": "Voltar às tarefas",
+  "taskCard": "Cartão de tarefa",
+  "taskPreviewDescription": "A descrição, o status e as atribuições da tarefa aparecerão aqui.",
+  "linkCopied": "Link copiado",
+  "copyLinkError": "Não foi possível copiar o link",
+  "openAsFullPage": "Abrir como página",
+  "copyLink": "Copiar link"
+}

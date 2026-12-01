@@ -1,3 +1,4 @@
+import { checkAuthScenarios } from './check-auth-scenarios.mjs';
 import { checkNotificationScenarios } from './check-notification-scenarios.mjs';
 import { checkBoardScenarios } from './check-board-scenarios.mjs';
 import { checkTaskScenarios } from './check-task-scenarios.mjs';
@@ -72,6 +73,7 @@ export async function checkHttpScenarios({
     return { ...response.body.user, cookie: cookies(response) };
   };
   try {
+    await checkAuthScenarios({ app, prisma, redis });
     console.log('Checking: Redis sessions and shared limits');
     await checkRedis(redis);
     const owner = await register('owner');

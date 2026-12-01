@@ -4,6 +4,7 @@ import {
   type OnModuleInit,
   type OnApplicationShutdown,
 } from '@nestjs/common';
+import { StartupConnectionError } from '../startup-error.js';
 import { ConfigService } from '@nestjs/config';
 import { Redis } from 'ioredis';
 import type { ConfigSchema } from '../config/app-config/index.js';
@@ -37,9 +38,7 @@ export class RedisService implements OnModuleInit, OnApplicationShutdown {
       this.logger.log('Redis connected');
     } catch {
       this.client.disconnect();
-      throw new Error(
-        'Redis connection failed; check connectivity and credentials',
-      );
+      throw new StartupConnectionError('Redis');
     }
   }
 

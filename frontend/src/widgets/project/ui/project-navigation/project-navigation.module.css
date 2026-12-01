@@ -1,0 +1,44 @@
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 1.5rem 0 0.5rem;
+  padding-inline: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.sectionHead a {
+  flex: 1;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
+  text-align: start;
+  font-size: 0.8125rem;
+}
+.navItem svg {
+  flex-shrink: 0;
+}
+.navItem span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navItem:hover,
+.navItem[aria-current="page"] {
+  background: var(--sidebar-accent);
+}
+.sidebarHint {
+  padding: 0.5rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.navItem:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

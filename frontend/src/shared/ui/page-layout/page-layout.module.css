@@ -1,0 +1,24 @@
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.details dt {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.details dd {
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}

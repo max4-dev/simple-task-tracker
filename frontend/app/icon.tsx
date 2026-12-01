@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { Logo } from "@/shared/ui/logo/logo";
+import { Logo } from "@/shared/ui";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";

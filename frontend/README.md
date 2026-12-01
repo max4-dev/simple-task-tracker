@@ -35,21 +35,13 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Доменные слайсы
+
+В `src/entities`, `src/features`, `src/widgets` и `src/pages` слайс называется по домену. Например, данные организации лежат в `entities/organization`, действия с ней — в `features/organization`, переключатель организаций — в `widgets/organization`, а экраны — в `pages/organization`. У клиентских доменов, например `settings`, действует то же соглашение. Правила именования, кросс-импортов и композиции описаны в [стандарте фронтенда](AGENTS.md#слои-и-декомпозиция).
+
 ## Запросы к API
 
-`QueryProvider` подключён в корневом layout. В клиентских компонентах используйте
-`authenticatedApiClient` и передавайте сигнал отмены из TanStack Query:
-
-```tsx
-import { useQuery } from "@tanstack/react-query";
-import { authenticatedApiClient } from "@/shared/api";
-import { API_ROUTES } from "@/shared/config";
-
-const session = useQuery({
-  queryKey: ["auth", "me"],
-  queryFn: ({ signal }) => authenticatedApiClient.get(API_ROUTES.AUTH.ME, { signal }).json<{ user: { id: string } }>(),
-});
-```
+Корневой layout подключает `QueryProvider`. Клиентский компонент получает список проектов через `useGetProjects(viewerId, organizationId)` из `@/entities/project/model`. Хук задаёт ключ кеша и передаёт курсор и сигнал отмены в `projectQuery.getAll`. HTTP-операция использует адрес из `projectApi`. [Хук списка проектов](src/entities/project/model/hooks/use-get-projects.ts) и [операции API](src/entities/project/api/project.query.ts).
 
 Для публичных эндпоинтов используйте один и тот же клиент в браузере, Server Components и Route Handlers:
 
@@ -79,3 +71,22 @@ const health = await anonymousApiClient.get("health/live").json();
 адрес для серверных запросов. Чтение переменных окружения и проверка адресов
 сосредоточены в `shared/config/env.ts`. Маршруты страниц доступны через `ROUTES`,
 эндпоинты авторизации — через `API_ROUTES`.
+
+
+## Организации и первый вход
+
+Защищённые страницы используют общую боковую панель с организациями, профилем
+и выходом. После регистрации или входа `/` запрашивает актуальное членство:
+пользователь без организаций переходит на `/welcome`, участник — к списку команд.
+Форма использует react-hook-form и Zod и отправляет `POST /organizations`.
+
+Создание необязательно: «Пока пропустить» открывает `/waiting`, профиль доступен
+на `/profile`. После принятия существующей ссылки-приглашения членство обновляется
+при фокусе вкладки, каждые 30 секунд в активной вкладке или вручную. Если последняя
+организация исчезла, при переходе на главную снова появляется предложение создать
+свою. `/organizations/new` позволяет создать ещё одну организацию независимо
+от членства. Флаг прохождения онбординга в браузере не сохраняется.
+
+Ошибка API не считается отсутствием организаций. Приватный UI показывается после
+проверки cookie-сессии; окончательный контроль доступа остаётся на backend.
+`npm test` проверяет API-транспорт, переходы по состоянию членства и валидацию формы.

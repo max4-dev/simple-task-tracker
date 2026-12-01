@@ -1,2 +1,2 @@
 export { QueryProvider } from "./query-provider";
-export { StylesProvider } from "./styles-provider"
+export { ThemeProvider } from "./theme-provider";

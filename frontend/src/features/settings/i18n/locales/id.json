@@ -1,0 +1,11 @@
+{
+  "settings": "Pengaturan",
+  "appearance": "Tampilan",
+  "systemDefault": "Ikuti sistem",
+  "light": "Terang",
+  "dark": "Gelap",
+  "interfaceTheme": "Tema antarmuka",
+  "yourChoiceIsSavedInThisBrowser": "Pilihan Anda disimpan di peramban ini.",
+  "interfaceLanguage": "Bahasa antarmuka",
+  "browserDefault": "Bahasa peramban"
+}
