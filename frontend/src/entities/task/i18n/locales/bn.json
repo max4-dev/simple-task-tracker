@@ -10,5 +10,14 @@
   "linkCopied": "লিংক কপি হয়েছে",
   "copyLinkError": "লিংক কপি করা যায়নি",
   "openAsFullPage": "পুরো পৃষ্ঠায় খুলুন",
-  "copyLink": "লিংক কপি করুন"
+  "copyLink": "লিংক কপি করুন",
+  "responsible": "দায়ী",
+  "assignee": "অভিযোজিত",
+  "reviewer": "পর্যালোচক",
+  "dueDate": "সময়সীমা: {date}",
+  "id": "ID",
+  "name": "নাম",
+  "tag": "ট্যাগ",
+  "assignees": "অর্পিত",
+  "due": "শেষ তারিখ"
 }

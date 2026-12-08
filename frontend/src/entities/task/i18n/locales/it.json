@@ -10,5 +10,14 @@
   "linkCopied": "Link copiato",
   "copyLinkError": "Impossibile copiare il link",
   "openAsFullPage": "Apri come pagina",
-  "copyLink": "Copia link"
+  "copyLink": "Copia link",
+  "responsible": "Responsabile",
+  "assignee": "Assegnatario",
+  "reviewer": "Revisore",
+  "dueDate": "Scadenza: {date}",
+  "id": "ID",
+  "name": "Nome",
+  "tag": "Etichetta",
+  "assignees": "Assegnatari",
+  "due": "Scadenza"
 }

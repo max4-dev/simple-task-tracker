@@ -7,7 +7,7 @@ import { useGetProjects } from "@/entities/project/model";
 import type { ProjectState } from "@/entities/project/api";
 import { ProjectEditor } from "@/features/project/ui";
 import { getProjectPath } from "@/shared/config";
-import { Button, PageDescription, PageSection, PageTitle } from "@/shared/ui";
+import { Button, PageDescription, PageSection, PageTitle, Skeleton } from "@/shared/ui";
 
 export function OrganizationProjects({
   viewer,
@@ -30,7 +30,22 @@ export function OrganizationProjects({
         </PageTitle>
         {!archived && <ProjectEditor viewer={viewer} orgId={orgId} />}
       </div>
-      {list.isPending && <p role="status">{t("project.loadingProjects")}</p>}
+      {list.isPending && (
+        <ul
+          role="status"
+          aria-label={t("project.loadingProjects")}
+          className="divide-y"
+        >
+          {Array.from({ length: 3 }, (_, i) => (
+            <li key={i}>
+              <div className="flex items-center gap-3 rounded-md px-2 py-3 text-sm">
+                <Skeleton className="size-[17px] shrink-0 rounded-sm" aria-hidden />
+                <Skeleton className="h-3 w-1/3" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
       {list.isError && (
         <Button
           variant="outline"

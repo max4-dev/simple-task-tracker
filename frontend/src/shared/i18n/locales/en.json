@@ -31,5 +31,6 @@
   "connectionError": "Check your connection and try again.",
   "accessDenied": "You do not have permission for this action.",
   "dataChanged": "The data has changed. Refresh the list.",
-  "requiredField": "Required field"
+  "requiredField": "Required field",
+  "more": "More"
 }

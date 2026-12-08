@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Button } from "@/shared/ui";
+import { Button, Skeleton } from "@/shared/ui";
 
 type QueryFeedback = {
   isPending: boolean;
@@ -21,9 +21,18 @@ export function ListFeedback({
   const t = useTranslations();
   if (query.isPending)
     return (
-      <p role="status" className="text-sm text-muted-foreground">
-        {t("common.loading")}
-      </p>
+      <div
+        role="status"
+        aria-label={t("common.loading")}
+        className="grid gap-4"
+      >
+        {Array.from({ length: 3 }, (_, i) => (
+          <div key={i} className="space-y-2">
+            <Skeleton className="h-3 w-1/3" />
+            <Skeleton className="h-3 w-1/2" />
+          </div>
+        ))}
+      </div>
     );
   if (query.isError)
     return (

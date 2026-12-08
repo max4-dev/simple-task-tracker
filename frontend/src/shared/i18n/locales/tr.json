@@ -31,5 +31,6 @@
   "connectionError": "Bağlantınızı kontrol edip tekrar deneyin.",
   "accessDenied": "Bu işlem için izniniz yok.",
   "dataChanged": "Veriler değişti. Listeyi yenileyin.",
-  "requiredField": "Zorunlu alan"
+  "requiredField": "Zorunlu alan",
+  "more": "Daha fazla"
 }

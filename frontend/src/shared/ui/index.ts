@@ -9,6 +9,15 @@ export {
   CardDescription,
   CardContent,
 } from "./card/card";
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from "./breadcrumbs/breadcrumbs";
 export { Checkbox } from "./checkbox/checkbox";
 export { Collapsible } from "@base-ui/react/collapsible";
 export { SelectField } from "./select-field/select-field";
@@ -60,6 +69,16 @@ export { Separator } from "./separator/separator";
 export { Skeleton } from "./skeleton/skeleton";
 export { Switch } from "./switch/switch";
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants } from "./tabs/tabs";
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableCaption,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "./table/table";
 export { Textarea } from "./textarea/textarea";
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./tooltip/tooltip";
 
@@ -76,6 +95,15 @@ export type {
   CardContentProps,
   CardFooterProps,
 } from "./card/card.props";
+export type {
+  BreadcrumbProps,
+  BreadcrumbListProps,
+  BreadcrumbItemProps,
+  BreadcrumbLinkProps,
+  BreadcrumbPageProps,
+  BreadcrumbSeparatorProps,
+  BreadcrumbEllipsisProps,
+} from "./breadcrumbs/breadcrumbs.props";
 export type { CheckboxProps } from "./checkbox/checkbox.props";
 export type {
   DialogProps,
@@ -124,6 +152,16 @@ export type { SeparatorProps } from "./separator/separator.props";
 export type { SkeletonProps } from "./skeleton/skeleton.props";
 export type { SwitchProps } from "./switch/switch.props";
 export type { TabsProps, TabsListProps, TabsTriggerProps, TabsContentProps } from "./tabs/tabs.props";
+export type {
+  TableProps,
+  TableHeaderProps,
+  TableBodyProps,
+  TableFooterProps,
+  TableCaptionProps,
+  TableRowProps,
+  TableHeadProps,
+  TableCellProps,
+} from "./table/table.props";
 export type { TextareaProps } from "./textarea/textarea.props";
 export type { ToasterProps } from "./toast/toast.props";
 export type {

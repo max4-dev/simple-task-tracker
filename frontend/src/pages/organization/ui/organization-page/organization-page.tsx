@@ -14,7 +14,7 @@ import { getLastProject, useGetProject, useGetProjects } from "@/entities/projec
 import { getProjectPath, ROUTES } from "@/shared/config";
 import { resolveEntryId } from "@/shared/lib";
 import { AuthenticatedContent } from "@/features/auth/ui";
-import { Button, PageDetails, PageLoadError, PageLoading, PageSection, PageTitle } from "@/shared/ui";
+import { Button, PageDetails, PageLoadError, PageLoading, PageSection, PageTitle, Skeleton } from "@/shared/ui";
 import { OrganizationProjects } from "@/widgets/project/ui";
 import type { OrganizationPageProps } from "./organization-page.props";
 
@@ -152,7 +152,20 @@ function AboutOrganization({
           </li>
         ))}
       </ul>
-      {members.isPending && <p role="status">{t("organization.loadingMembers")}</p>}
+      {members.isPending && (
+        <ul
+          role="status"
+          aria-label={t("organization.loadingMembers")}
+          className="mt-2 divide-y"
+        >
+          {Array.from({ length: 3 }, (_, i) => (
+            <li key={i} className="flex items-center gap-2 py-3">
+              <Skeleton className="h-4 w-1/4" />
+              <Skeleton className="h-3 w-1/3" />
+            </li>
+          ))}
+        </ul>
+      )}
       {members.isError && (
         <Button variant="outline" onClick={() => void members.refetch()}>
           {t("organization.retryLoadingMembers")}

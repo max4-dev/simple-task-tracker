@@ -10,5 +10,14 @@
   "linkCopied": "已复制链接",
   "copyLinkError": "无法复制链接",
   "openAsFullPage": "在整页中打开",
-  "copyLink": "复制链接"
+  "copyLink": "复制链接",
+  "responsible": "负责人",
+  "assignee": "经办人",
+  "reviewer": "审阅人",
+  "dueDate": "截止：{date}",
+  "id": "ID",
+  "name": "名称",
+  "tag": "标签",
+  "assignees": "执行人",
+  "due": "截止"
 }

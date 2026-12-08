@@ -31,5 +31,6 @@
   "connectionError": "請檢查網路連線後再試。",
   "accessDenied": "你沒有執行此操作的權限。",
   "dataChanged": "資料已變更，請重新整理清單。",
-  "requiredField": "必填欄位"
+  "requiredField": "必填欄位",
+  "more": "更多"
 }

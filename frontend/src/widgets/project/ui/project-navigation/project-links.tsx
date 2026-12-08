@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useGetProject, useGetProjects } from "@/entities/project/model";
 import { getProjectPath } from "@/shared/config";
-import { Button } from "@/shared/ui";
+import { Button, Skeleton } from "@/shared/ui";
 import styles from "./project-navigation.module.css";
 import type { ProjectNavigationProps } from "./project-navigation.props";
 
@@ -29,9 +29,14 @@ export function ProjectLinks({
   return (
     <>
       {list.isPending && (
-        <p className={styles.sidebarHint} role="status">
-          {t("project.loadingProjects")}
-        </p>
+        <div role="status" aria-label={t("project.loadingProjects")}>
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className={styles.navItem}>
+              <Skeleton className="size-4 shrink-0 rounded-sm" aria-hidden />
+              <Skeleton className="h-3 w-3/4" />
+            </div>
+          ))}
+        </div>
       )}
       {list.isError && (
         <Button

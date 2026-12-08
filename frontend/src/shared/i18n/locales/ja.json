@@ -31,5 +31,6 @@
   "connectionError": "接続を確認して、もう一度お試しください。",
   "accessDenied": "この操作を行う権限がありません。",
   "dataChanged": "データが変更されました。一覧を更新してください。",
-  "requiredField": "必須項目"
+  "requiredField": "必須項目",
+  "more": "もっと"
 }

@@ -10,5 +10,14 @@
   "linkCopied": "Tautan disalin",
   "copyLinkError": "Gagal menyalin tautan",
   "openAsFullPage": "Buka sebagai halaman penuh",
-  "copyLink": "Salin tautan"
+  "copyLink": "Salin tautan",
+  "responsible": "Penanggung jawab",
+  "assignee": "Penugasan",
+  "reviewer": "Peninjau",
+  "dueDate": "Tenggat: {date}",
+  "id": "ID",
+  "name": "Nama",
+  "tag": "Tag",
+  "assignees": "Penugasan",
+  "due": "Jatuh tempo"
 }

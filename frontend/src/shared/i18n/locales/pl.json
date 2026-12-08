@@ -31,5 +31,6 @@
   "connectionError": "Sprawdź połączenie i spróbuj ponownie.",
   "accessDenied": "Nie masz uprawnień do tej czynności.",
   "dataChanged": "Dane uległy zmianie. Odśwież listę.",
-  "requiredField": "Pole wymagane"
+  "requiredField": "Pole wymagane",
+  "more": "Więcej"
 }

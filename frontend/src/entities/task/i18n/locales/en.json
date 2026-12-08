@@ -10,5 +10,14 @@
   "linkCopied": "Link copied",
   "copyLinkError": "Could not copy link",
   "openAsFullPage": "Open as full page",
-  "copyLink": "Copy link"
+  "copyLink": "Copy link",
+  "responsible": "Responsible",
+  "assignee": "Assignee",
+  "reviewer": "Reviewer",
+  "dueDate": "Due {date}",
+  "id": "ID",
+  "name": "Name",
+  "tag": "Tag",
+  "assignees": "Assignees",
+  "due": "Due"
 }

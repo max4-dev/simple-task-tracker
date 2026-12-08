@@ -31,5 +31,6 @@
   "connectionError": "تحقّق من اتصالك وحاول مرة أخرى.",
   "accessDenied": "ليس لديك إذن لتنفيذ هذا الإجراء.",
   "dataChanged": "تغيّرت البيانات. حدّث القائمة.",
-  "requiredField": "حقل مطلوب"
+  "requiredField": "حقل مطلوب",
+  "more": "المزيد"
 }

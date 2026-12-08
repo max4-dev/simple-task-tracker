@@ -31,5 +31,6 @@
   "connectionError": "Vérifiez votre connexion et réessayez.",
   "accessDenied": "Vous n’avez pas l’autorisation d’effectuer cette action.",
   "dataChanged": "Les données ont changé. Actualisez la liste.",
-  "requiredField": "Champ obligatoire"
+  "requiredField": "Champ obligatoire",
+  "more": "Plus"
 }

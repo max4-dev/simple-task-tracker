@@ -10,5 +10,14 @@
   "linkCopied": "Link kopiert",
   "copyLinkError": "Link konnte nicht kopiert werden",
   "openAsFullPage": "Als Seite öffnen",
-  "copyLink": "Link kopieren"
+  "copyLink": "Link kopieren",
+  "responsible": "Verantwortlich",
+  "assignee": "Zugewiesen",
+  "reviewer": "Prüfer",
+  "dueDate": "Fällig am {date}",
+  "id": "ID",
+  "name": "Name",
+  "tag": "Tag",
+  "assignees": "Zugewiesene",
+  "due": "Fällig"
 }

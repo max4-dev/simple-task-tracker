@@ -7,7 +7,9 @@ import { createTranslator } from "next-intl";
 import { LOCALES, getDirection } from "../src/shared/i18n/locale.constants.ts";
 
 const src = fileURLToPath(new URL("../src/", import.meta.url));
-const catalogs = readdirSync(src, { recursive: true }).filter(name => name.endsWith("/i18n/locales"));
+const catalogs = readdirSync(src, { recursive: true })
+  .map(name => name.split(path.sep).join("/"))
+  .filter(name => name.endsWith("/i18n/locales"));
 const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 
 test("every domain ships a valid ICU translation with the same arguments in every locale", () => {

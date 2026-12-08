@@ -10,5 +10,14 @@
   "linkCopied": "Đã sao chép liên kết",
   "copyLinkError": "Không thể sao chép liên kết",
   "openAsFullPage": "Mở toàn trang",
-  "copyLink": "Sao chép liên kết"
+  "copyLink": "Sao chép liên kết",
+  "responsible": "Người phụ trách",
+  "assignee": "Người nhận",
+  "reviewer": "Người xem xét",
+  "dueDate": "Hạn chót: {date}",
+  "id": "ID",
+  "name": "Tên",
+  "tag": "Nhãn",
+  "assignees": "Người được phân công",
+  "due": "Hạn chót"
 }

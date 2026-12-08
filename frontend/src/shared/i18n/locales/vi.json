@@ -31,5 +31,6 @@
   "connectionError": "Kiểm tra kết nối rồi thử lại.",
   "accessDenied": "Bạn không có quyền thực hiện thao tác này.",
   "dataChanged": "Dữ liệu đã thay đổi. Hãy tải lại danh sách.",
-  "requiredField": "Trường bắt buộc"
+  "requiredField": "Trường bắt buộc",
+  "more": "Thêm"
 }

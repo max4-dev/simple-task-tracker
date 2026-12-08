@@ -31,5 +31,6 @@
   "connectionError": "Controlla la connessione e riprova.",
   "accessDenied": "Non hai i permessi per questa azione.",
   "dataChanged": "I dati sono cambiati. Aggiorna l’elenco.",
-  "requiredField": "Campo obbligatorio"
+  "requiredField": "Campo obbligatorio",
+  "more": "Altro"
 }

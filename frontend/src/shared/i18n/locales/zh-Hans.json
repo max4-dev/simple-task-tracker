@@ -31,5 +31,6 @@
   "connectionError": "请检查网络连接后重试。",
   "accessDenied": "你没有执行此操作的权限。",
   "dataChanged": "数据已更改，请刷新列表。",
-  "requiredField": "必填项"
+  "requiredField": "必填项",
+  "more": "更多"
 }

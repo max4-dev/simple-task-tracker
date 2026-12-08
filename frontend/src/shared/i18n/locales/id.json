@@ -31,5 +31,6 @@
   "connectionError": "Periksa koneksi Anda lalu coba lagi.",
   "accessDenied": "Anda tidak memiliki izin untuk tindakan ini.",
   "dataChanged": "Data berubah. Muat ulang daftar.",
-  "requiredField": "Kolom wajib"
+  "requiredField": "Kolom wajib",
+  "more": "Lainnya"
 }

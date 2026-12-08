@@ -10,6 +10,8 @@ const config = ts.readConfigFile(path.join(ROOT, "tsconfig.json"), ts.sys.readFi
 const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, ROOT);
 const LAYERS = ["shared", "entities", "features", "widgets", "pages", "app"];
 
+const toPosix = value => value.split(path.sep).join("/");
+
 function getSegment(file) {
   const parts = path.relative(ROOT, file).split(path.sep);
   const [root, layer, slice] = parts;
@@ -47,7 +49,7 @@ test("FSD imports follow the layers and enter through segment re-exports", () =>
         if (!resolved) continue; // TypeScript reports unresolved imports.
         const target = getSegment(resolved.resolvedFileName);
         if (!target || target.directory === owner?.directory) continue;
-        if (resolved.resolvedFileName !== path.join(target.directory, "index.ts")) {
+        if (toPosix(resolved.resolvedFileName) !== toPosix(path.join(target.directory, "index.ts"))) {
           errors.push(`${name}: ${specifier} bypasses the segment API`);
         }
         if (owner && LAYERS.indexOf(target.layer) > LAYERS.indexOf(owner.layer)) {

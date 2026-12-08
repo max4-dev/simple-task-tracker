@@ -31,5 +31,6 @@
   "connectionError": "Prüfe deine Verbindung und versuche es erneut.",
   "accessDenied": "Du hast für diese Aktion keine Berechtigung.",
   "dataChanged": "Die Daten haben sich geändert. Aktualisiere die Liste.",
-  "requiredField": "Pflichtfeld"
+  "requiredField": "Pflichtfeld",
+  "more": "Mehr"
 }

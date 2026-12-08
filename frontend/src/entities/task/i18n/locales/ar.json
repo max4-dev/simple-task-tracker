@@ -10,5 +10,14 @@
   "linkCopied": "تم نسخ الرابط",
   "copyLinkError": "تعذّر نسخ الرابط",
   "openAsFullPage": "فتح في صفحة كاملة",
-  "copyLink": "نسخ الرابط"
+  "copyLink": "نسخ الرابط",
+  "responsible": "المسؤول",
+  "assignee": "المُنوَّط",
+  "reviewer": "المُراجِع",
+  "dueDate": "تنتهي في {date}",
+  "id": "ID",
+  "name": "الاسم",
+  "tag": "الوسم",
+  "assignees": "المُسندون",
+  "due": "الاستحقاق"
 }

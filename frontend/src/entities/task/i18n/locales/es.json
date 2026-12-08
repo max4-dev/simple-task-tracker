@@ -10,5 +10,14 @@
   "linkCopied": "Enlace copiado",
   "copyLinkError": "No se pudo copiar el enlace",
   "openAsFullPage": "Abrir como página",
-  "copyLink": "Copiar enlace"
+  "copyLink": "Copiar enlace",
+  "responsible": "Responsable",
+  "assignee": "Asignado",
+  "reviewer": "Revisor",
+  "dueDate": "Vence el {date}",
+  "id": "ID",
+  "name": "Nombre",
+  "tag": "Etiqueta",
+  "assignees": "Asignados",
+  "due": "Vencimiento"
 }

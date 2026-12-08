@@ -10,5 +10,14 @@
   "linkCopied": "已複製連結",
   "copyLinkError": "無法複製連結",
   "openAsFullPage": "以完整頁面開啟",
-  "copyLink": "複製連結"
+  "copyLink": "複製連結",
+  "responsible": "負責人",
+  "assignee": "經辦人",
+  "reviewer": "審閱人",
+  "dueDate": "截止：{date}",
+  "id": "ID",
+  "name": "名稱",
+  "tag": "標籤",
+  "assignees": "執行者",
+  "due": "截止"
 }

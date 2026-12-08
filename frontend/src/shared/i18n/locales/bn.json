@@ -31,5 +31,6 @@
   "connectionError": "সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
   "accessDenied": "এই কাজের অনুমতি আপনার নেই।",
   "dataChanged": "তথ্য বদলেছে। তালিকা রিফ্রেশ করুন।",
-  "requiredField": "আবশ্যিক ঘর"
+  "requiredField": "আবশ্যিক ঘর",
+  "more": "আরও"
 }

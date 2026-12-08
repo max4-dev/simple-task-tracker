@@ -10,5 +10,14 @@
   "linkCopied": "リンクをコピーしました",
   "copyLinkError": "リンクをコピーできませんでした",
   "openAsFullPage": "ページとして開く",
-  "copyLink": "リンクをコピー"
+  "copyLink": "リンクをコピー",
+  "responsible": "責任者",
+  "assignee": "アサイン先",
+  "reviewer": "レビュアー",
+  "dueDate": "締切: {date}",
+  "id": "ID",
+  "name": "名前",
+  "tag": "タグ",
+  "assignees": "アサイン",
+  "due": "期限"
 }

@@ -10,5 +10,14 @@
   "linkCopied": "लिंक कॉपी हो गया",
   "copyLinkError": "लिंक कॉपी नहीं हो सका",
   "openAsFullPage": "पूरे पृष्ठ में खोलें",
-  "copyLink": "लिंक कॉपी करें"
+  "copyLink": "लिंक कॉपी करें",
+  "responsible": "जिम्मेदार",
+  "assignee": "सौंपा गया",
+  "reviewer": "समीक्षक",
+  "dueDate": "अवधि: {date}",
+  "id": "ID",
+  "name": "नाम",
+  "tag": "टैग",
+  "assignees": "सौंपे गए",
+  "due": "अवधि"
 }

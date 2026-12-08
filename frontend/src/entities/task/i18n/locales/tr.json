@@ -10,5 +10,14 @@
   "linkCopied": "Bağlantı kopyalandı",
   "copyLinkError": "Bağlantı kopyalanamadı",
   "openAsFullPage": "Tam sayfa aç",
-  "copyLink": "Bağlantıyı kopyala"
+  "copyLink": "Bağlantıyı kopyala",
+  "responsible": "Sorumlu",
+  "assignee": "Atanan kişi",
+  "reviewer": "İnceleyen",
+  "dueDate": "Bitiş: {date}",
+  "id": "ID",
+  "name": "Ad",
+  "tag": "Etiket",
+  "assignees": "Atananlar",
+  "due": "Son tarih"
 }

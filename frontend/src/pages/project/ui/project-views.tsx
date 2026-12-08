@@ -11,6 +11,8 @@ import {
 import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import type { Project } from "@/entities/project/api";
+import { TaskCard, TaskTable } from "@/entities/task/ui";
+import type { TaskCardTask } from "@/entities/task/ui";
 import { ProjectStatuses } from "@/features/project/ui";
 import { getProjectPath } from "@/shared/config";
 import {
@@ -65,6 +67,46 @@ export function ProjectViews({
       <span className="min-w-0 break-words">{t("task.previewTaskCard")}</span>
     </Button>
   );
+  const exampleTask: TaskCardTask = {
+    key: "WEB-1",
+    title: t("task.previewTaskCard"),
+    description: t("task.taskPreviewDescription"),
+    tag: { name: "UI", color: "#6366f1" },
+    assignments: [
+      {
+        userId: "11111111-1111-4111-8111-111111111111",
+        kind: "RESPONSIBLE",
+        name: "Alex Petrov",
+      },
+      {
+        userId: "22222222-2222-4222-8222-222222222222",
+        kind: "REVIEWER",
+        name: "Maria Kim",
+      },
+    ],
+    dueAt: "2026-12-15T00:00:00.000Z",
+    suggestedBranch: "feat/WEB-1",
+  };
+  const exampleTasks: TaskCardTask[] = [
+    exampleTask,
+    {
+      key: "WEB-2",
+      title: t("task.taskTitle"),
+      assignments: [
+        {
+          userId: "33333333-3333-4333-8333-333333333333",
+          kind: "ASSIGNEE",
+          name: "Maria Kim",
+        },
+      ],
+    },
+    {
+      key: "WEB-3",
+      title: t("task.task"),
+      tag: { name: "API", color: "#10b981" },
+      dueAt: "2026-12-30T00:00:00.000Z",
+    },
+  ];
   const fullPath = path + "/tasks/" + encodeURIComponent(task ?? "preview");
   const fullQuery = new URLSearchParams(params?.toString());
   fullQuery.delete("task");
@@ -112,13 +154,21 @@ export function ProjectViews({
           <ProjectStatuses
             viewer={viewer}
             project={project}
-            renderColumn={(_, i) => (i === 0 ? preview : null)}
+            renderColumn={(_, i) =>
+              i === 0 ? (
+                <div className="flex max-w-72 flex-col gap-3">
+                  <TaskCard task={exampleTask} />
+                  {preview}
+                </div>
+              ) : null
+            }
           />
         </TabsContent>
         <TabsContent value="list" className="grid gap-4 pt-3">
           <p className="text-sm text-muted-foreground">
             {t("project.listPreview")}
           </p>
+          <TaskTable tasks={exampleTasks} />
           <div className="max-w-md">{preview}</div>
         </TabsContent>
       </Tabs>
